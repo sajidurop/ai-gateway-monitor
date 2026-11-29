@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Gateway Monitor — One gateway. Every provider. Full visibility.</title>
+<meta name="description" content="Configure LLM providers, send requests through a unified interface, track latency, tokens and estimated cost, fall back to a second provider, and keep request logs.">
+<meta name="keywords" content="LLM gateway, AI monitoring, multi-provider, token tracking">
+<meta name="author" content="Sajidur">
+<meta property="og:title" content="AI Gateway Monitor — One gateway. Every provider. Full visibility.">
+<meta property="og:description" content="Configure LLM providers, send requests through a unified interface, track latency, tokens and estimated cost, fall back to a second provider, and keep request logs.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alltoolfree.site">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index, follow">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"AI Gateway Monitor","applicationCategory":"DeveloperApplication","operatingSystem":"Web","author":{"@type":"Person","name":"Sajidur","url":"https://alltoolfree.site"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/licenses/MIT"}</script>
+<style>
+:root{--primary:#065f46;--accent:#d1fae5;--bg:#f8fafc;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:14px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.logo{width:38px;height:38px;border-radius:10px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+header h1{font-size:19px;margin:0}header .tag{color:var(--muted);font-size:13px}
+header nav{margin-left:auto;display:flex;gap:12px;align-items:center;font-size:14px}
+header nav a{color:var(--ink);text-decoration:none}header nav a:hover{color:var(--primary)}
+main{max-width:1020px;margin:0 auto;padding:22px 16px 40px}
+.hero{background:var(--accent);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:18px}
+.hero h2{margin:0 0 6px;font-size:22px}.hero p{margin:0;color:#334155}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+@media(max-width:700px){.grid2,.grid3{grid-template-columns:1fr}}
+button{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer;font-size:14px}
+button.primary{background:var(--primary);color:#fff;border-color:var(--primary)}
+button:hover{filter:brightness(.96)}
+input,select,textarea{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px;font-family:inherit;background:#fff}
+textarea{width:100%}input[type=file]{border:none;padding:4px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+tr.bad td{background:#fef2f2}.muted{color:var(--muted);font-size:13px}.ok{color:#15803d;font-weight:600}.warn{color:#b45309;font-weight:600}
+.issue{border-left:4px solid #f59e0b;background:#fffbeb;padding:10px 12px;border-radius:8px;margin-bottom:8px}
+.issue.error{border-color:#dc2626;background:#fef2f2}.issue.info{border-color:#64748b;background:#f8fafc}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+.stats>div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center}
+.stats b{display:block;font-size:22px}.stats span{font-size:12px;color:var(--muted)}
+.shot{max-width:100%;border:1px solid var(--line);border-radius:8px}
+canvas.shot{width:100%;height:auto}
+pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;white-space:pre-wrap}
+code{background:#f1f5f9;padding:1px 5px;border-radius:5px;font-size:13px}
+.imgWrap{position:relative;display:inline-block;max-width:100%}.imgWrap img{max-width:100%;border-radius:8px;display:block}
+.pin{position:absolute;width:22px;height:22px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;transform:translate(-50%,-50%);cursor:pointer}
+.traceRow{display:flex;gap:8px;align-items:center;margin:4px 0;font-size:13px}.tName{min-width:150px}.tBar{height:10px;border-radius:5px;display:inline-block}
+footer{border-top:1px solid var(--line);background:var(--card);padding:20px;text-align:center;font-size:14px;color:var(--muted)}
+footer a{color:var(--primary);text-decoration:none;margin:0 6px}footer a:hover{text-decoration:underline}
+body.client-view .admin-only{display:none}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;display:none;z-index:50}
+dialog{border:1px solid var(--line);border-radius:12px;padding:20px;max-width:420px}
+</style>
+</head>
+<body class="console">
+<header>
+<div class="logo">AG</div>
+<div><h1>AI Gateway Monitor</h1><div class="tag">One gateway. Every provider. Full visibility. · v1.0.0</div></div>
+<nav><a href="#app">App</a><a href="#how">How it works</a><button id="aboutBtn">About</button></nav>
+</header>
+<main id="app">
+<div class="hero"><h2>One gateway. Every provider. Full visibility.</h2><p>Configure LLM providers, send requests through a unified interface, track latency, tokens and estimated cost, fall back to a second provider, and keep request logs.</p></div>
+<div class="panel"><h3>Send a request</h3><label>Provider <select id="provider"><option value="openai">OpenAI</option><option value="anthropic">Anthropic</option><option value="gemini">Google Gemini</option></select></label> <label>Model <input id="model" value="gpt-4o-mini"></label><br><label>API key <input id="apiKey" type="password" placeholder="Your key — sent only to the selected provider, never stored" style="width:60%"></label> <label><input type="checkbox" id="fallback"> Fall back to OpenAI if this provider fails</label><br><textarea id="prompt" rows="3" placeholder="Your prompt…"></textarea><br><button id="sendBtn" class="primary">Send request</button></div>
+<div class="panel"><h3>Response</h3><pre id="answer" style="white-space:pre-wrap">No request yet.</pre></div>
+<div id="kpis"></div>
+<div class="panel"><h3>Request log</h3><table><thead><tr><th>Time</th><th>Provider / model</th><th>Latency</th><th>Tokens</th><th>Est. cost</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table><button id="exportBtn">Export logs</button> <button id="clearBtn">Clear logs</button></div>
+<div class="panel" id="how"><h3>How it works</h3><p>Pick a provider, enter your own API key (sent only to that provider, never stored) and a prompt. The gateway logs latency, tokens and estimated cost per request, and can fall back to OpenAI if the primary provider fails.</p><p class="muted">Data is stored only in your browser (localStorage) unless a feature explicitly fetches a URL or API you enter. Run <code>npm start</code> for the real server — live checks run server-side and history is saved on disk. Opening <code>index.html</code> directly still works in browser-only mode.</p></div>
+</main>
+<footer>
+<p><strong>AI Gateway Monitor v1.0.0</strong> · Created by <a href="https://alltoolfree.site" target="_blank" rel="noopener">Sajidur</a> · Open Source (MIT)</p>
+<p><a href="https://alltoolfree.site" target="_blank" rel="noopener">AllToolFree ↗</a> <a href="https://alltoolfree.site" target="_blank" rel="noopener">More free tools ↗</a> <a href="https://github.com/sajidurop/ai-gateway-monitor" target="_blank" rel="noopener">View source on GitHub ↗</a> <a href="https://alltoolfree.site" target="_blank" rel="noopener">Discover AllToolFree ↗</a></p>
+<p class="muted">Self-hostable. Works offline except for features that fetch a URL or API you supply.</p>
+</footer>
+<dialog id="aboutDlg"><h3>About AI Gateway Monitor</h3><p>Configure LLM providers, send requests through a unified interface, track latency, tokens and estimated cost, fall back to a second provider, and keep request logs.</p><p>Created by <a href="https://alltoolfree.site" target="_blank" rel="noopener">Sajidur</a></p><p><a href="https://alltoolfree.site" target="_blank" rel="noopener">Discover AllToolFree ↗</a> — more free tools by the same creator.</p><p class="muted">MIT License. Version 1.0.0.</p><button id="closeDlg">Close</button></dialog>
+<div id="toast"></div>
+<script>
+const BRAND={creator:"Sajidur",website:"https://alltoolfree.site",repository:"https://github.com/sajidurop/ai-gateway-monitor",product:"AI Gateway Monitor",version:"1.0.0"};
+const $=s=>document.querySelector(s);const $$=s=>[...document.querySelectorAll(s)];
+function save(k,v){try{localStorage.setItem("ai-gateway-monitor:"+k,JSON.stringify(v))}catch(e){}}
+function load(k,d){try{const v=JSON.parse(localStorage.getItem("ai-gateway-monitor:"+k));return v==null?d:v}catch(e){return d}}
+function download(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:type||"application/json"}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",2600)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+document.getElementById("aboutBtn").onclick=()=>document.getElementById("aboutDlg").showModal();
+document.getElementById("closeDlg").onclick=()=>document.getElementById("aboutDlg").close();
+
+const PRICES={'gpt-4o-mini':{in:0.15,out:0.60},'gpt-4o':{in:2.50,out:10.00},'claude-3-5-sonnet':{in:3.00,out:15.00},'gemini-1.5-flash':{in:0.075,out:0.30}};
+function logs(){return load('logs',[])}
+function renderLogs(){
+ const l=logs();
+ const totTok=l.reduce((a,x)=>a+(x.tokens||0),0);
+ const totCost=l.reduce((a,x)=>a+(x.cost||0),0);
+ const avgMs=l.length?Math.round(l.reduce((a,x)=>a+(x.ms||0),0)/l.length):0;
+ $('#kpis').innerHTML=`<div class="stats"><div><b>${l.length}</b><span>Requests</span></div><div><b>${totTok.toLocaleString()}</b><span>Total tokens</span></div><div><b>$${totCost.toFixed(4)}</b><span>Est. cost*</span></div><div><b>${avgMs} ms</b><span>Avg latency</span></div></div><p class="muted">*Cost is estimated from the public per-1M-token price table for the selected model. Actual billing is on the provider invoice.</p>`;
+ $('#rows').innerHTML=l.slice(0,25).map(x=>`<tr class="${x.ok?'':'bad'}"><td>${esc(x.at.slice(11,19))}</td><td>${esc(x.provider)} / ${esc(x.model)}</td><td>${x.ms} ms</td><td>${x.tokens||'—'}</td><td>$${(x.cost||0).toFixed(4)}</td><td>${x.ok?'OK':'ERROR'}</td></tr>`).join('')||'<tr><td colspan="6">No requests yet.</td></tr>';
+}
+async function callProvider(provider,model,key,prompt){
+ const t0=performance.now();
+ const endpoints={openai:'https://api.openai.com/v1/chat/completions',anthropic:'https://api.anthropic.com/v1/messages',gemini:'https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent'};
+ let url=endpoints[provider]||endpoints.openai,body,headers={'Content-Type':'application/json'};
+ if(provider==='openai'){headers.Authorization='Bearer '+key;body={model,messages:[{role:'user',content:prompt}]}}
+ else if(provider==='anthropic'){headers['x-api-key']=key;headers['anthropic-version']='2023-06-01';body={model,max_tokens:512,messages:[{role:'user',content:prompt}]}}
+ else{url+='?key='+encodeURIComponent(key);body={contents:[{parts:[{text:prompt}]}]}}
+ const r=await fetch(url,{method:'POST',headers,body:JSON.stringify(body)});
+ const j=await r.json();
+ let text='',tokens=0;
+ if(provider==='openai'){text=j.choices?.[0]?.message?.content||'';tokens=(j.usage?.prompt_tokens||0)+(j.usage?.completion_tokens||0)}
+ else if(provider==='anthropic'){text=j.content?.map(c=>c.text).join('')||'';tokens=(j.usage?.input_tokens||0)+(j.usage?.output_tokens||0)}
+ else{text=j.candidates?.[0]?.content?.parts?.map(p=>p.text).join('')||'';tokens=j.usageMetadata?.totalTokenCount||0}
+ return {text,tokens,ms:Math.round(performance.now()-t0),ok:r.ok,status:r.status,raw:j};
+}
+$('#sendBtn').onclick=async()=>{
+ const provider=$('#provider').value,model=$('#model').value.trim(),key=$('#apiKey').value.trim(),prompt=$('#prompt').value.trim();
+ if(!key||!prompt){toast('API key and prompt are required. The key is sent only to the provider you selected, and never stored.');return}
+ let res;
+ try{res=await callProvider(provider,model,key,prompt)}
+ catch(e){
+  if($('#fallback').checked&&provider!=='openai'){toast('Primary failed, trying fallback (OpenAI)…');try{res=await callProvider('openai',$('#model').value.trim(),key,prompt);res.fallback=true}catch(e2){toast('Fallback also failed: '+String(e2).slice(0,80));return}}
+  else{toast('Request failed: '+String(e).slice(0,100));return}
+ }
+ const price=PRICES[model]||PRICES['gpt-4o-mini'];
+ const cost=(res.tokens/1e6)*((price.in+price.out)/2);
+ const l=logs();l.unshift({at:new Date().toISOString(),provider:res.fallback?'openai (fallback)':provider,model,tokens:res.tokens,ms:res.ms,cost,ok:res.ok});save('logs',l.slice(0,200));
+ $('#answer').textContent=res.text||'(empty response — status '+res.status+')';
+ renderLogs();
+};
+$('#exportBtn').onclick=()=>download('gateway-logs.json',JSON.stringify(logs(),null,2));
+$('#clearBtn').onclick=()=>{save('logs',[]);renderLogs()};
+renderLogs();
+
+
+/* __REAL_SERVER_WIRING__ */
+async function __api(path, body){
+  try{
+    const r = await fetch(path, {method: body ? 'POST' : 'GET', headers: {'Content-Type':'application/json'}, body: body ? JSON.stringify(body) : undefined});
+    if(!r.ok) return null;
+    return await r.json();
+  }catch(e){ return null; }
+}
+let __serverUp = false;
+__api('/api/health').then(h => {
+  if(h && h.ok){
+    __serverUp = true;
+    const nav = document.querySelector('header nav');
+    if(nav){ const s=document.createElement('span'); s.textContent='● Live server'; s.style.cssText='color:#15803d;font-weight:600;font-size:13px'; nav.prepend(s); }
+  }
+});
+function __on(btnId, fn){
+  document.addEventListener('click', async (e) => {
+    const t = e.target && e.target.closest ? e.target.closest('#'+btnId) : null;
+    if(t && __serverUp){ e.stopPropagation(); e.preventDefault(); await fn(); }
+  }, true);
+}
+function __v(id){ const el=document.getElementById(id); return el ? el.value : ''; }
+
+__on('sendBtn', async ()=>{
+  const out=await __api('/api/check',{provider:__v('provider'), model:__v('model'), prompt:__v('prompt'), apiKey:__v('apiKey'), fallback:document.getElementById('fallback')?document.getElementById('fallback').checked:false});
+  const a=document.getElementById('answer'); if(!a) return;
+  if(!out){ a.textContent='Server request failed.'; return; }
+  if(!out.ok){ a.textContent='Error: '+(out.error||'unknown')+(out.status?' (HTTP '+out.status+')':''); return; }
+  a.textContent=out.text;
+  const tb=document.getElementById('rows');
+  if(tb){ const tr=document.createElement('tr'); tr.innerHTML='<td>just now</td><td>'+esc(out.provider)+' / '+esc(out.model)+'</td><td>'+out.latencyMs+' ms</td><td>'+out.tokens+'</td><td>—</td><td>OK</td>'; tb.prepend(tr); }
+});
+
+</script>
+</body>
+</html>
